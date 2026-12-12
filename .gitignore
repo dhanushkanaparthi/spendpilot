@@ -39,3 +39,5 @@ generated_pos/
 .idea/
 .DS_Store
 Thumbs.db
+
+*.tsbuildinfo

@@ -11,7 +11,8 @@ This plan prioritizes **one complete, reliable end-to-end workflow** and validat
 | **Phase 1** | Architecture, environment check, docs & scaffold | 0.5h (done) | Done |
 | **Phase 2** | Database schema, migrations/init, shared service layer, REST API | 2.5h (done) | Done |
 | **Phase 3** | FastMCP Streamable HTTP server + **early Render MCP prep** | 2.0h (done) | Done |
-| **Phase 4** | Premium React + Tailwind frontend (fintech light theme) | 3.5h | Pending |
+| **Phase 4** | Premium React + Tailwind frontend (fintech light theme) | 3.5h (done) | Done |
+| **Phase 4.1** | Live E2E verification + status-aware post-approval budget panel fix | 0.25h (done) | Done |
 | **Phase 5** | Frontend ↔ Backend full integration | 1.5h | Pending |
 | **Phase 6** | Security hardening & Pytest automated suite | 1.5h | Pending |
 | **Phase 7** | GitHub push & full Render + Supabase deployment | 1.0h | Pending |

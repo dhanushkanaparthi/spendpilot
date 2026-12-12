@@ -89,10 +89,10 @@ spendpilot/
 |---|---|
 | **Phase 1: Architecture & Environment Setup** | Completed |
 | **Phase 2: Database & Backend** | Completed |
-| **Phase 3: MCP Server Integration** | Completed (local protocol verified; live Claude test pending) |
-| Early MCP Connectivity Deployment Test | Ready (`render.yaml` prepared; not deployed yet) |
-| Phase 4: Premium Frontend Development | Not started |
-| Phase 5: Frontend & Backend Integration | Not started |
+| **Phase 3: MCP Server Integration** | Completed (live Render + Claude verified) |
+| **Phase 4: Premium Frontend Development** | Completed (local build, typecheck, lint & tests verified) |
+| **Phase 4.1: Post-Approval Budget Display Fix** | Completed (status-aware `BudgetValidationCard` + 5 regression tests) |
+| Phase 5: Frontend Deployment & Final Polish | Pending |
 | Phase 6: Security & Automated Testing | Not started (core backend pytest suite passing 12/12 on PostgreSQL) |
 | Phase 7: GitHub & Online Deployment | Not started |
 | Phase 8: Live Claude MCP Integration | Not started |
