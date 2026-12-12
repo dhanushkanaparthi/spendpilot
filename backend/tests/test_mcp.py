@@ -124,19 +124,51 @@ def test_mcp_auth_rejects_missing_and_invalid_tokens(db_session_factory, seeded_
                 except Exception:
                     time.sleep(0.1)
 
-            # Missing Authorization header
-            r_missing = hc.post(f"http://127.0.0.1:{port}/mcp/", json={"jsonrpc": "2.0", "id": 1, "method": "initialize"})
-            assert r_missing.status_code == 401
-            assert "www-authenticate" in {k.lower() for k in r_missing.headers.keys()}
+            # Missing Authorization header on BOTH /mcp and /mcp/ (no 307 redirect!)
+            for path in ("/mcp", "/mcp/"):
+                r_missing = hc.post(
+                    f"http://127.0.0.1:{port}{path}",
+                    json={"jsonrpc": "2.0", "id": 1, "method": "initialize"},
+                    follow_redirects=False,
+                )
+                assert r_missing.status_code == 401, f"{path} returned {r_missing.status_code}"
+                assert "location" not in {k.lower() for k in r_missing.headers.keys()}
+                assert "www-authenticate" in {k.lower() for k in r_missing.headers.keys()}
 
-            # Invalid token
-            r_bad = hc.post(
-                f"http://127.0.0.1:{port}/mcp/",
-                headers={"Authorization": f"Bearer invalid-{secrets.token_hex(8)}"},
-                json={"jsonrpc": "2.0", "id": 1, "method": "initialize"},
+            # Invalid token on BOTH /mcp and /mcp/ (no 307 redirect!)
+            for path in ("/mcp", "/mcp/"):
+                r_bad = hc.post(
+                    f"http://127.0.0.1:{port}{path}",
+                    headers={"Authorization": f"Bearer invalid-{secrets.token_hex(8)}"},
+                    json={"jsonrpc": "2.0", "id": 1, "method": "initialize"},
+                    follow_redirects=False,
+                )
+                assert r_bad.status_code == 401, f"{path} returned {r_bad.status_code}"
+                assert settings.MCP_BEARER_TOKEN not in r_bad.text
+
+            # Valid token initialize on /mcp (no trailing slash, no 307 redirect!)
+            init_payload = {
+                "jsonrpc": "2.0",
+                "id": 1,
+                "method": "initialize",
+                "params": {
+                    "protocolVersion": "2025-03-26",
+                    "capabilities": {},
+                    "clientInfo": {"name": "regression-test", "version": "1.0"},
+                },
+            }
+            r_ok = hc.post(
+                f"http://127.0.0.1:{port}/mcp",
+                headers={
+                    "Authorization": f"Bearer {settings.MCP_BEARER_TOKEN}",
+                    "Accept": "application/json, text/event-stream",
+                },
+                json=init_payload,
+                follow_redirects=False,
             )
-            assert r_bad.status_code == 401
-            assert settings.MCP_BEARER_TOKEN not in r_bad.text
+            assert r_ok.status_code == 200, f"/mcp returned {r_ok.status_code}: {r_ok.text}"
+            assert "location" not in {k.lower() for k in r_ok.headers.keys()}
+            assert r_ok.json()["result"]["serverInfo"]["name"] == "SpendPilot Procurement MCP"
     finally:
         server.should_exit = True
         thread.join(timeout=5)

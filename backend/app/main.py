@@ -7,11 +7,31 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse, JSONResponse
 
+from starlette.types import ASGIApp, Receive, Scope, Send
+
 from app.api.routes import api_router
 from app.core.config import get_settings
 from app.core.exceptions import SpendPilotError
 from app.mcp_server.auth import MCPBearerAuthMiddleware
 from app.mcp_server.server import build_mcp_server, mcp_server
+
+
+class MCPPathNormalizerMiddleware:
+    """Rewrite exact /mcp to /mcp/ before Starlette routing to avoid HTTP 307 redirects.
+
+    Claude custom connectors normalize /mcp/ to /mcp and expect direct HTTP 200/401
+    responses without redirect hops.
+    """
+
+    def __init__(self, app: ASGIApp) -> None:
+        self.app = app
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] == "http" and scope.get("path") == "/mcp":
+            scope = dict(scope)
+            scope["path"] = "/mcp/"
+            scope["raw_path"] = b"/mcp/"
+        await self.app(scope, receive, send)
 
 
 def create_app(*, use_fresh_mcp: bool = False) -> FastAPI:
@@ -46,6 +66,7 @@ def create_app(*, use_fresh_mcp: bool = False) -> FastAPI:
         allow_methods=["*"],
         allow_headers=["*"],
     )
+    app.add_middleware(MCPPathNormalizerMiddleware)
 
     @app.exception_handler(SpendPilotError)
     async def spendpilot_exception_handler(request: Request, exc: SpendPilotError):
