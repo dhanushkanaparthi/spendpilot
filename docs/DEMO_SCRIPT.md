@@ -1,55 +1,91 @@
-# SpendPilot — 3–5 Minute Demonstration Script
+# SpendPilot — 5-Minute Founder Pitch Script (Volopay Format)
 
-**Goal:** Show how an SMB finance team goes from messy vendor quotations in Claude to an approved, budget-verified, auditable Purchase Order PDF in SpendPilot — with zero AI infrastructure inside SpendPilot.
+> **Hard limit from Volopay PDF:** **5 minutes maximum** (longer videos will not be watched).
+> **Exact timing:** `0:45` + `0:30` + `1:00` + `2:00` + `0:45` = **`5:00`**
 
 ---
 
-### 1. Problem Statement & Hook *(30 sec)*
-- *"SMB finance teams get vendor quotes scattered across PDFs, emails, and chats. Comparing them manually, checking budgets, and chasing approvals wastes hours and risks overspending."*
-- *"SpendPilot solves this without operating any AI models or LLM API keys. Your own Claude account does the extraction and reasoning; SpendPilot connects over remote MCP as the deterministic financial control plane."*
+## 1. Who You Are *(0:00 – 0:45 · 45 seconds)*
 
-### 2. SpendPilot Overview Dashboard *(30 sec)*
-- Open the **Overview Dashboard**.
-- Highlight real-time INR department budgets: Engineering (`₹6,00,000`), Marketing (`₹3,00,000`), Operations (`₹4,00,000`), HR (`₹2,00,000`).
-- Show the **Department Budget Utilization** chart, **PR Status** donut chart, and **Recent Procurement Activity**.
+**Goal:** Introduce yourself as the founder and share your background.
 
-### 3. Claude Live Budget Retrieval *(30 sec)*
-- Switch to **Claude** (connected to `https://spendpilot-api.onrender.com/mcp`).
-- Prompt: *"Check SpendPilot's departments and tell me Engineering's remaining available budget."*
-- Show Claude calling `list_departments` and returning the exact live Supabase PostgreSQL balance.
+**Prompt / Script Guide:**
+- Hi, I'm **Dhanush**, the founder of **SpendPilot**.
+- Share 2–3 concise sentences on your background (education, engineering/product experience, what you like building, and why you're excited about fintech/B2B SaaS).
+- *"I built SpendPilot in 24 hours for the Volopay Product & Tech Assignment — a procurement platform that runs on Claude via MCP, with zero AI inside our app."*
 
-### 4. AI-Assisted Draft Purchase Request Creation *(45 sec)*
-- Upload two or three fictional vendor quotation PDFs (e.g., Dell vs HP laptops) into Claude.
-- Prompt: *"Extract line items, GST, delivery timelines, and warranty terms from these quotes, compare them, check if the lowest option fits Engineering's budget, and create a draft purchase request in SpendPilot."*
-- Show Claude calling `check_department_budget` and `create_purchase_request` (`source=MCP_CLAUDE`, `status=DRAFT`).
+*(Personalize with your exact background — keep it tight at ~40–45 seconds.)*
 
-### 5. Vendor Quotation Comparison in SpendPilot *(30 sec)*
-- Refresh **Purchase Requests** in SpendPilot and open the new `Claude MCP`-badged draft.
-- Walk through the **Vendor Quotation Comparison** table:
-  - Side-by-side line items, taxes, totals, delivery days, payment & warranty terms.
-  - **Lowest Cost** badge and **Potential Savings** banner (e.g., `₹17,700.00` saved).
-  - Emphasize: **Lowest quote is highlighted only — never auto-selected or auto-approved.**
+---
 
-### 6. Human Selection, Approval & Budget Deduction *(45 sec)*
-- Manually select the preferred vendor, click **Submit for Approval**.
-- Switch to the **Approval Center** (logged in as Finance Manager `Priya Nair`).
-- Click **Approve** and confirm in the modal.
-- Show the status-aware **Budget Impact** panel:
-  - **`Budget Deducted`** badge
-  - **`Final Approved Amount`** (e.g., `₹2,47,800.00`)
-  - **`Current Remaining (ENG)`** (e.g., `₹3,52,200.00` — exact single deduction, never double-subtracted!)
+## 2. Your Best Work *(0:45 – 1:15 · 30 seconds)*
 
-### 7. Purchase Order PDF Download *(20 sec)*
-- Click **Download PO PDF** (or open **Purchase Orders**).
-- Show the generated **ReportLab A4 PDF** with SpendPilot branding, vendor info, itemized pricing, GST, Indian number grouping, and approval authorization.
+**Goal:** One thing you did really well, backed by **numbers or proof**.
 
-### 8. Over-Budget Prevention & AI Permission Restrictions *(30 sec)*
-- Ask Claude: *"Approve that purchase request and also try creating a purchase request that exceeds Engineering's remaining budget."*
-- Point out:
-  - Claude **cannot approve, reject, modify budgets, or issue POs** — those tools do not exist on the MCP server.
-  - On any over-budget check, SpendPilot deterministically reports **`fits_budget: false`** and blocks approval server-side (`422 INSUFFICIENT_BUDGET`).
+**Prompt / Script Guide:**
+- Name **one** concrete past project, achievement, or internship result.
+- State the measurable outcome (users, revenue, latency reduction, accuracy, hackathon win, deployment scale, or SpendPilot proof itself if preferred: e.g., *"`0` AI API keys inside the app, `17/17` PostgreSQL + MCP protocol tests and `11/11` frontend tests passing, live on Render + Supabase with real Claude MCP integration"*).
 
-### 9. Immutable Audit Trail & Wrap-Up *(20 sec)*
-- Open **Audit Logs**.
-- Filter by actor type (`Claude MCP` vs `Web UI User`) to show the complete end-to-end provenance (`PR_CREATED_VIA_MCP` → `QUOTE_SELECTED` → `PR_SUBMITTED` → `PR_APPROVED` → `PO_GENERATED`).
-- Close: *"SpendPilot delivers AI-assisted procurement speed with zero AI infrastructure risk and complete financial control."*
+*(Replace with your strongest real metric — stop at 1:15!)*
+
+---
+
+## 3. Why This Business Will Win *(1:15 – 2:15 · 60 seconds)*
+
+**Goal:** Who is it for? What problem does it solve? **Why do people need SpendPilot, and not just Claude?**
+
+**Talking Points:**
+- **Who:** Small and medium businesses (SMBs) — founders, finance managers, and ops teams (10–200 employees).
+- **Problem:** Vendor quotes arrive scattered across PDFs, emails, and WhatsApp. Finance teams manually extract line items, compare totals & GST, check department budgets, chase approvals, and issue POs.
+- **Why SpendPilot, not just Claude:** Claude can read quotes and compare vendors — **but Claude cannot be your system of record.** Claude doesn't:
+  - Enforce department budgets with PostgreSQL row-level locking (`SELECT ... FOR UPDATE`),
+  - Keep a persistent multi-user dashboard alive after the chat ends,
+  - Separate AI drafting from human-only Manager/Admin approval,
+  - Prevent duplicate POs or double budget deductions, or
+  - Maintain an immutable audit trail and generate downloadable PO PDFs.
+- **The moat / unit economics edge:** Because the customer's own Claude plan pays for all AI reasoning, **SpendPilot pays ₹0 per AI call.**
+
+---
+
+## 4. Live Demo *(2:15 – 4:15 · 2 minutes)*
+
+**Goal:** Type a request in Claude, show it appear in SpendPilot, then **edit it manually** (plus show approval, budget deduction & PO PDF).
+
+**On-screen flow (keep brisk!):**
+1. **0:00 – 0:25 | Claude creates a real draft PR via MCP**
+   - In Claude (connected to `https://spendpilot-api.onrender.com/mcp`), type:
+     > *"Check Engineering's remaining budget in SpendPilot. Compare these two laptop quotes (Dell ₹2,65,500 and HP ₹2,47,800) and create a draft purchase request in SpendPilot."*
+   - Show Claude calling `list_departments` / `check_department_budget` / `create_purchase_request`.
+2. **0:25 – 0:55 | Show it appear in SpendPilot & edit it manually**
+   - Open `https://spendpilot-k2ko.onrender.com` → **Purchase Requests**.
+   - Open the new `Claude MCP`-badged draft request.
+   - Click **Edit Details** (update title/notes and save) to prove humans can edit Claude-created records permanently.
+   - Highlight the **Vendor Quotation Comparison** table (**Lowest Cost** badge + **Potential Savings** — never auto-selected or auto-approved).
+3. **0:55 – 1:30 | Submit, Human Approve, Budget Deduction & PO PDF**
+   - Manually select the preferred vendor → **Submit for Approval**.
+   - Approve as Finance Manager (`Priya Nair`) → confirm in the modal.
+   - Point to the **Budget Impact** card (`Budget Deducted`, final approved amount, exact live remaining balance — never double-subtracted).
+   - Click **Download PO PDF** and flash the ReportLab A4 PDF.
+4. **1:30 – 2:00 | Quick Proof of Guardrails & Persistence**
+   - Open **Audit Logs** (`PR_CREATED_VIA_MCP` → `PR_APPROVED` → `PO_GENERATED`).
+   - Mention: *"Even after closing Claude, everything lives in Supabase PostgreSQL — and Claude has zero tools to approve, reject, change budgets, or issue POs."*
+
+---
+
+## 5. The Money *(4:15 – 5:00 · 45 seconds)*
+
+**Goal:** Cost per customer · Pricing · First 100 customers · 1-year & 3-year vision.
+
+**Realistic SaaS Economics (adjust numbers to your conviction):**
+- **Cost per customer:** ~₹150–₹300/month (~$2–$3.50) amortized hosting + PostgreSQL DB + PDF storage — **₹0 in LLM/AI API costs** (customer's own Claude plan pays for inference).
+- **Pricing:** Simple SMB SaaS tiers — **₹4,999/mo** (~$59/mo) Starter (up to 15 users) · **₹12,999/mo** (~$149/mo) Growth (multi-department approvals, custom policies, audit exports). **>90% gross margin.**
+- **First 100 customers:** Founder-led outreach to Indian/SEA SMB finance heads & startup CFO communities, CA/bookkeeper referral partners, LinkedIn demos showing *"upload 3 vendor PDFs → approved PO in 60 seconds,"* and a free tier (up to 5 PRs/month) to drive viral word-of-mouth.
+- **1-Year Plan:** 100 paying SMBs (~₹6L–₹8L MRR / ~₹75L–₹95L ARR), OAuth 2.1 multi-tenant MCP, Slack/email notifications, Tally/Zoho/ERP export.
+- **3-Year Plan:** 1,500+ SMBs across India/SEA/US (~₹10Cr+ ARR), expanding into full procurement-to-pay with corporate card & AP automation — the exact workflow where SpendPilot complements a platform like **Volopay**.
+
+---
+
+### Pre-Recording Checklist
+- [ ] Warm backend: open `https://spendpilot-api.onrender.com/api/v1/health` (confirm `200 healthy`).
+- [ ] Have two tabs open side-by-side: **Claude** (connected to `/mcp`) and **SpendPilot** (`https://spendpilot-k2ko.onrender.com`).
+- [ ] Keep a stopwatch visible so total video length is **≤ 4:55** (safely under the 5:00 hard cutoff).

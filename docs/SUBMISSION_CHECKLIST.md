@@ -33,6 +33,11 @@ Use this checklist before sharing the repository and live URLs for the Volopay P
 - **Health Check:** https://spendpilot-api.onrender.com/api/v1/health
 - **MCP Endpoint:** `https://spendpilot-api.onrender.com/mcp`
 
+## What to Send in the Volopay Submission Form (PDF Page 3)
+1. **Your video:** Unlisted/public link, **5 minutes or less** (use [DEMO_SCRIPT.md](./DEMO_SCRIPT.md): `45s` + `30s` + `60s` + `120s` + `45s`).
+2. **Your live app:** `https://spendpilot-k2ko.onrender.com` + **dedicated test login** (share `manager@spendpilot.demo` and its password privately in the form — never commit passwords to GitHub).
+3. **Your MCP link:** `https://spendpilot-api.onrender.com/mcp` + simple Claude connection steps ([MCP_INTEGRATION.md](./MCP_INTEGRATION.md)) + your `MCP_BEARER_TOKEN` shared privately in the form.
+
 ## Manual Steps Remaining Before Final Submission
 - [x] Deploy `frontend/` to Render Static Site (`https://spendpilot-k2ko.onrender.com`)
 - [x] Replace frontend URL placeholder in `README.md` with verified URL
